@@ -6,6 +6,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Dependências e builds (o site é estático, mas evita ruído)
+# Dependências e builds
 node_modules/
 dist/
+.vite/
