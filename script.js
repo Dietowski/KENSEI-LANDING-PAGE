@@ -147,7 +147,7 @@
             beltTabs.forEach((item) => {
                 const ativa = item === tab;
                 item.classList.toggle("is-active", ativa);
-                item.setAttribute("aria-selected", String(ativa));
+                item.setAttribute("aria-pressed", String(ativa));
             });
 
             montarFaixas(tab.dataset.modality);
@@ -186,7 +186,10 @@
         document.body.classList.remove("dialog-open");
     };
 
-    botoesDownload.forEach((botao) => botao.addEventListener("click", abrirDialog));
+    botoesDownload.forEach((botao) => {
+        botao.setAttribute("aria-haspopup", "dialog");
+        botao.addEventListener("click", abrirDialog);
+    });
 
     if (dialog) {
         dialog.querySelectorAll("[data-close-dialog]").forEach((botao) => {

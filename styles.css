@@ -987,7 +987,7 @@ h2 span {
 }
 
 .app-summary > div:last-child strong {
-    color: var(--red-bright);
+    color: #ff5f58;
 }
 
 .app-schedule {
@@ -1254,7 +1254,7 @@ h2 span {
 
 .ticker-track span {
     padding-right: 26px;
-    color: #5c5c5c;
+    color: #808080;
     font-family: var(--font-display);
     font-size: 16px;
     letter-spacing: 0.12em;
@@ -1336,7 +1336,7 @@ h2 span {
 
 .pillar-number {
     padding-top: 3px;
-    color: var(--red-bright);
+    color: #ff5f58;
     font-family: var(--font-display);
     font-size: 18px;
     line-height: 1;
@@ -1443,7 +1443,7 @@ h2 span {
 }
 
 .step-number {
-    color: var(--red-bright);
+    color: #ff5f58;
     font-family: var(--font-display);
     font-size: 14px;
     line-height: 1.4;
