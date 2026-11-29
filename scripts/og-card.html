@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Kensei App — card de compartilhamento</title>
+    <style>
+        @font-face {
+            font-family: "Anton";
+            font-style: normal;
+            font-display: block;
+            font-weight: 400;
+            src: url("../public/fonts/anton-400.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Barlow";
+            font-style: normal;
+            font-display: block;
+            font-weight: 400;
+            src: url("../public/fonts/barlow-400.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Barlow";
+            font-style: normal;
+            font-display: block;
+            font-weight: 600;
+            src: url("../public/fonts/barlow-600.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Barlow";
+            font-style: normal;
+            font-display: block;
+            font-weight: 700;
+            src: url("../public/fonts/barlow-700.woff2") format("woff2");
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 1200px;
+            height: 630px;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 380px;
+            align-items: center;
+            gap: 24px;
+            padding: 72px 80px;
+            background: #0d0d0d;
+            color: #ffffff;
+            font-family: "Barlow", system-ui, sans-serif;
+        }
+
+        .bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 52% 62% at 84% 36%, rgba(195, 17, 12, 0.32), transparent 70%),
+                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: auto, 64px 64px, 64px 64px;
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
+        }
+
+        .brand {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 46px;
+        }
+
+        .brand img {
+            width: 54px;
+            height: 54px;
+        }
+
+        .brand-word {
+            font-family: "Anton", sans-serif;
+            font-size: 38px;
+            letter-spacing: 0.1em;
+            line-height: 1;
+        }
+
+        .brand-tag {
+            padding: 4px 8px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 3px;
+            color: #8b8b8b;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            line-height: 1;
+        }
+
+        .eyebrow {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 22px;
+            color: #8b8b8b;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 38px;
+            height: 2px;
+            background: #c3110c;
+        }
+
+        .title {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            font-family: "Anton", sans-serif;
+            font-size: 106px;
+            font-weight: 400;
+            line-height: 0.88;
+            letter-spacing: -0.01em;
+        }
+
+        .title span {
+            color: #e11d16;
+            text-shadow: 0 0 70px rgba(195, 17, 12, 0.55);
+        }
+
+        .foot {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 34px;
+            color: #bcbcbc;
+            font-size: 18px;
+            letter-spacing: 0.06em;
+        }
+
+        .foot i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #c3110c;
+        }
+
+        .mark {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            align-self: center;
+            justify-self: center;
+            width: 320px;
+            height: 320px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 42%, rgba(195, 17, 12, 0.28), rgba(13, 13, 13, 0.65) 66%);
+            box-shadow:
+                0 0 0 26px rgba(255, 255, 255, 0.02),
+                0 0 90px rgba(195, 17, 12, 0.28);
+        }
+
+        .mark img {
+            width: 190px;
+            height: 190px;
+            filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.6));
+        }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+
+    <div>
+        <div class="brand">
+            <img src="../src/assets/logo.svg" alt="">
+            <span class="brand-word">KENSEI</span>
+            <span class="brand-tag">APP</span>
+        </div>
+
+        <p class="eyebrow">Evolução que se mede</p>
+        <h1 class="title">
+            TREINE.<br>
+            REGISTRE.<br>
+            <span>EVOLUA.</span>
+        </h1>
+
+        <div class="foot">
+            <span>kenseiapp.vercel.app</span>
+            <i></i>
+            <span>Artes marciais · XP · Faixas · Ranking</span>
+        </div>
+    </div>
+
+    <div class="mark">
+        <img src="../src/assets/logo.svg" alt="">
+    </div>
+</body>
+</html>

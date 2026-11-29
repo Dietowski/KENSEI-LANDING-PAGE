@@ -8,7 +8,7 @@ export default function Hero({ onDownload, appTab, onAppTabChange }) {
             <div className="container hero-grid">
                 <div className="hero-copy">
                     <p className="eyebrow">
-                        <span className="eyebrow-line"></span>Plataforma para academias de artes
+                        <span className="eyebrow-line"></span>Kensei App · Plataforma para academias de artes
                         marciais
                     </p>
                     <h1 className="hero-title" id="hero-title">

@@ -37,19 +37,38 @@ npm run preview
 
 O build é gerado em `dist/`. O `vite.config.js` usa `base: "./"`, então os arquivos funcionam tanto na raiz de um domínio quanto em subpastas (por exemplo, um repositório no GitHub Pages).
 
-O build também faz **pré-renderização (SSG)**: `src/entry-server.jsx` renderiza o app com `react-dom/server` e `scripts/prerender.mjs` injeta o HTML dentro de `#root`. No navegador, `src/main.jsx` hidrata esse HTML (`hydrateRoot`) em vez de criar a página do zero. Isso melhora FCP/LCP e SEO, pois o conteúdo aparece antes do JS carregar.
+O build também faz **pré-renderização (SSG)**: `src/entry-server.jsx` renderiza o app com `preact-render-to-string` (mapeado a partir de `react-dom/server`) e `scripts/prerender.mjs` injeta o HTML dentro de `#root`. No navegador, `src/main.jsx` hidrata esse HTML (`hydrateRoot`) em vez de criar a página do zero. Isso melhora FCP/LCP e SEO, pois o conteúdo aparece antes do JS carregar.
+
+## SEO
+
+O `scripts/prerender.mjs` também gera o `sitemap.xml`, adiciona a linha `Sitemap:` no `robots.txt` e resolve as URLs absolutas de `canonical`, Open Graph e JSON-LD (`__SITE_URL__` no `index.html`).
+
+- Na Vercel, a URL vem de `VERCEL_PROJECT_PRODUCTION_URL` (domínio estável de produção, inclusive com domínio próprio).
+- Fora da Vercel, usa o fallback `https://kenseiapp.vercel.app` (constante no script).
+
+O `public/og-image.png` é gerado a partir de `scripts/og-card.html` (1200×630). Para regerar após mudar o design, tire um screenshot do HTML com o Chrome:
+
+```bash
+chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+  --window-size=1200,630 --screenshot=public/og-image.png scripts/og-card.html
+```
+
+Verificação do Google Search Console: a meta `google-site-verification` está no `index.html`.
 
 ## Estrutura
 
 ```
 VMFIGHT-SITE/
-├── index.html                # entry do Vite (meta tags e #root)
-├── vite.config.js            # React + base relativo
+├── index.html                # entry do Vite (meta tags, fontes e #root)
+├── vite.config.js            # Preact + base relativo
+├── vercel.json               # cache dos assets e cabeçalhos de segurança
 ├── package.json
 ├── scripts/
-│   └── prerender.mjs         # injeta o HTML pré-renderizado no dist
+│   ├── prerender.mjs         # injeta HTML pré-renderizado, sitemap e canonical
+│   └── og-card.html          # fonte do og-image.png (1200×630)
 ├── public/
 │   ├── favicon.svg
+│   ├── og-image.png          # imagem de compartilhamento (Open Graph/Twitter)
 │   ├── fonts/                # Anton e Barlow (woff2, preload no index.html)
 │   ├── robots.txt
 │   └── .nojekyll             # evita processamento do Jekyll no GitHub Pages

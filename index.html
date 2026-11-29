@@ -3,12 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KENSEI — Evolução que se mede | App para academias de artes marciais</title>
-    <meta name="description" content="O KENSEI conecta professores e alunos de artes marciais. Turmas, horários, XP, faixas e ranking em um só app. Download em breve.">
+    <title>Kensei App — Evolução que se mede | App para academias de artes marciais</title>
+    <meta name="description" content="Kensei App: turmas, horários, XP, faixas e ranking para academias de artes marciais. Conecte professores e alunos dentro e fora do tatame.">
     <meta name="theme-color" content="#121212">
-    <meta property="og:title" content="KENSEI — Evolução que se mede">
-    <meta property="og:description" content="Turmas, horários, XP, faixas e ranking em um só app para academias de artes marciais.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="google-site-verification" content="s4Zq2dBqD3TH9Tq4WPXZNUXpS1WzWW0-h__RyFj_X4g">
+    <link rel="canonical" href="__SITE_URL__/">
+
+    <!-- Open Graph (URLs absolutas injetadas no build por scripts/prerender.mjs) -->
+    <meta property="og:site_name" content="Kensei App">
+    <meta property="og:locale" content="pt_BR">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="__SITE_URL__/">
+    <meta property="og:title" content="Kensei App — Evolução que se mede">
+    <meta property="og:description" content="Turmas, horários, XP, faixas e ranking em um só app para academias de artes marciais.">
+    <meta property="og:image" content="__SITE_URL__/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kensei App — Evolução que se mede">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kensei App — Evolução que se mede">
+    <meta name="twitter:description" content="Turmas, horários, XP, faixas e ranking em um só app para academias de artes marciais.">
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png">
+
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <!-- Fontes self-hosted com preload: chegam juntas e cedo,
          evitando relayouts escalonados durante a carga -->
@@ -50,6 +69,42 @@
         }
     </style>
     <script>document.documentElement.classList.add('js');</script>
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Organization",
+                    "@id": "__SITE_URL__/#organization",
+                    "name": "Kensei App",
+                    "alternateName": "KENSEI",
+                    "url": "__SITE_URL__/",
+                    "logo": "__SITE_URL__/favicon.svg",
+                    "description": "Aplicativo para academias de artes marciais: turmas, horários, XP, faixas e ranking."
+                },
+                {
+                    "@type": "WebSite",
+                    "@id": "__SITE_URL__/#website",
+                    "url": "__SITE_URL__/",
+                    "name": "Kensei App",
+                    "inLanguage": "pt-BR",
+                    "publisher": { "@id": "__SITE_URL__/#organization" }
+                },
+                {
+                    "@type": "MobileApplication",
+                    "@id": "__SITE_URL__/#app",
+                    "name": "Kensei App",
+                    "url": "__SITE_URL__/",
+                    "applicationCategory": "HealthApplication",
+                    "operatingSystem": "Android, iOS",
+                    "inLanguage": "pt-BR",
+                    "description": "App para academias de artes marciais com turmas, horários, XP, faixas e ranking.",
+                    "publisher": { "@id": "__SITE_URL__/#organization" }
+                }
+            ]
+        }
+    </script>
 </head>
 <body>
     <div id="root"></div>
