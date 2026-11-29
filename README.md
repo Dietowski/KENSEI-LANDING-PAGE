@@ -8,10 +8,10 @@ O site apresenta a proposta do produto, mostra como o app funciona para alunos e
 
 ## Stack
 
-- **React 19** com JSX
+- **Preact** com JSX (API do React, via `preact/compat` — bundle ~5x menor)
 - **Vite 8**
 - CSS puro, sem framework
-- Google Fonts: **Anton** (títulos) e **Barlow** (texto)
+- Fontes self-hosted em `public/fonts/`, com preload no `index.html`: **Anton** (títulos) e **Barlow** (texto)
 
 A identidade visual e todo o conteúdo foram migrados do site estático original, mantendo o mesmo layout, cores, animações e responsividade.
 
@@ -37,18 +37,25 @@ npm run preview
 
 O build é gerado em `dist/`. O `vite.config.js` usa `base: "./"`, então os arquivos funcionam tanto na raiz de um domínio quanto em subpastas (por exemplo, um repositório no GitHub Pages).
 
+O build também faz **pré-renderização (SSG)**: `src/entry-server.jsx` renderiza o app com `react-dom/server` e `scripts/prerender.mjs` injeta o HTML dentro de `#root`. No navegador, `src/main.jsx` hidrata esse HTML (`hydrateRoot`) em vez de criar a página do zero. Isso melhora FCP/LCP e SEO, pois o conteúdo aparece antes do JS carregar.
+
 ## Estrutura
 
 ```
 VMFIGHT-SITE/
-├── index.html                # entry do Vite (meta tags, fontes e #root)
+├── index.html                # entry do Vite (meta tags e #root)
 ├── vite.config.js            # React + base relativo
 ├── package.json
+├── scripts/
+│   └── prerender.mjs         # injeta o HTML pré-renderizado no dist
 ├── public/
 │   ├── favicon.svg
+│   ├── fonts/                # Anton e Barlow (woff2, preload no index.html)
+│   ├── robots.txt
 │   └── .nojekyll             # evita processamento do Jekyll no GitHub Pages
 └── src/
-    ├── main.jsx              # bootstrap do React
+    ├── main.jsx              # bootstrap (hidratação do HTML pré-renderizado)
+    ├── entry-server.jsx      # renderização estática usada apenas no build
     ├── App.jsx               # estados globais, menu, dialog e reveal on scroll
     ├── styles.css            # identidade visual e responsividade
     ├── assets/

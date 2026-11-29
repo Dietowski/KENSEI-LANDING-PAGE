@@ -10,9 +10,45 @@
     <meta property="og:description" content="Turmas, horários, XP, faixas e ranking em um só app para academias de artes marciais.">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Fontes self-hosted com preload: chegam juntas e cedo,
+         evitando relayouts escalonados durante a carga -->
+    <link rel="preload" href="./fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face {
+            font-family: "Anton";
+            font-style: normal;
+            font-display: swap;
+            font-weight: 400;
+            src: url("./fonts/anton-400.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Barlow";
+            font-style: normal;
+            font-display: swap;
+            font-weight: 400;
+            src: url("./fonts/barlow-400.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Barlow";
+            font-style: normal;
+            font-display: swap;
+            font-weight: 600;
+            src: url("./fonts/barlow-600.woff2") format("woff2");
+        }
+
+        @font-face {
+            font-family: "Barlow";
+            font-style: normal;
+            font-display: swap;
+            font-weight: 700;
+            src: url("./fonts/barlow-700.woff2") format("woff2");
+        }
+    </style>
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>

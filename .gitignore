@@ -9,4 +9,5 @@ Thumbs.db
 # Dependências e builds
 node_modules/
 dist/
+dist-ssr/
 .vite/
