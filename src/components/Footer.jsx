@@ -20,7 +20,7 @@ export default function Footer({ onDownload }) {
                     <p>
                         Evolução que se mede.
                         <br />
-                        Um produto VM FIGHT.
+                        Um produto DIETOWSKI.
                     </p>
                 </div>
 

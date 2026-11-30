@@ -44,7 +44,7 @@ export default function Faq() {
                     </h2>
                     <p className="section-lead">
                         Ainda tem alguma dúvida? Fale com a gente pelo e-mail{" "}
-                        <a href="mailto:contato@kensei.app">contato@kensei.app</a>.
+                        <a href="mailto:diego.pereira170311@gmail.com">diego.pereira170311@gmail.com</a>.
                     </p>
                 </div>
 
